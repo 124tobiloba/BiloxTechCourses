@@ -879,6 +879,132 @@
     }
 
     /* ==========================================
+       FOUNDER SECTION
+       ========================================== */
+    .founder-section {
+      background: var(--bg);
+    }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .founder-frame {
+      width: 320px;
+      height: 380px;
+      border-radius: 16px;
+      border: 2px solid rgba(0, 56, 255, 0.4);
+      box-shadow: 0 0 40px rgba(0, 56, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,5,8,0.5), transparent);
+      pointer-events: none;
+    }
+    .founder-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .founder-eyebrow {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #6B9FFF;
+      text-shadow: 0 0 10px rgba(0, 56, 255, 0.5);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .founder-copy-col h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+    .founder-title {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .founder-content {
+      border-left: 2px solid #0038FF;
+      padding-left: 24px;
+      animation: pulseBorder 3s infinite alternate;
+    }
+    @keyframes pulseBorder {
+      0% { border-color: rgba(0, 56, 255, 0.4); }
+      100% { border-color: rgba(0, 56, 255, 1); }
+    }
+    .founder-content p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+    .founder-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================
+       FAQ SECTION
+       ========================================== */
+    .faq-section {
+      background: var(--bg);
+    }
+    .faq-accordion {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-accordion .c-accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+    .faq-accordion .c-accordion:hover {
+      border-color: var(--border-card-hover);
+    }
+    .faq-accordion .c-accordion-toggle {
+      width: 100%;
+      text-align: left;
+      padding: 24px;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.1rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-accordion .c-accordion-inner {
+      padding: 0 24px 24px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .faq-icon {
+      font-size: 18px;
+    }
+    .faq-icon::before {
+      content: '+';
+    }
+    .c-accordion-toggle.active .faq-icon::before {
+      content: '−';
+    }
+
+    /* ==========================================
        7. CTA BANNER
        ========================================== */
 
@@ -1077,6 +1203,26 @@
 
       .context-card {
         padding: 40px 28px;
+      }
+
+      .founder-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .founder-photo-col {
+        display: flex;
+        justify-content: center;
+      }
+
+      .founder-frame {
+        width: 260px;
+        height: 300px;
+      }
+
+      .founder-content {
+        text-align: left;
       }
     }
 
@@ -1487,6 +1633,7 @@
               <span class="pill pill-duration">1 Month</span>
               <span class="pill pill-schedule">3x/Week · 2 Hrs</span>
             </div>
+            <p style="font-style: italic; color: #9CA3AF; font-size: 0.86rem; margin: -6px 0 16px; line-height: 1.5;">Google Stitch compresses the design workflow. One focused month is enough to produce a portfolio-ready UI — if you show up and do the work.</p>
             <div class="course-pills">
               <span class="pill pill-track">Google Stitch</span>
             </div>
@@ -1586,7 +1733,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="reveal">How It Works</h2>
-        <p class="reveal reveal-d1">Three steps. Zero gatekeeping. You come ready, we do the rest.</p>
+        <p class="reveal reveal-d1">Five steps. Zero gatekeeping. You come ready, we take you all the way through.</p>
       </div>
 
       <div class="steps-row">
@@ -1628,6 +1775,112 @@
   </section>
 
   <!-- ==============================
+       FOUNDER
+       ============================== -->
+  <section class="founder-section section-pad" id="founder">
+    <div class="container">
+      <div class="founder-grid">
+        <div class="founder-photo-col reveal">
+          <div class="founder-frame">
+            <img src="founder.jpg" alt="Tobiloba Stephen — Tech Founder & Educator, Bilox Tech Solution">
+          </div>
+        </div>
+        <div class="founder-copy-col reveal reveal-d1">
+          <p class="founder-eyebrow">The Person Behind Bilox</p>
+          <h2>Tobiloba Stephen</h2>
+          <p class="founder-title">Tech Founder & Educator &middot; Bilox Tech Solution</p>
+          <div class="founder-content">
+            <p>I built Bilox because I watched too many people learn to use AI without understanding what they were building. They could produce something on day one — and explain nothing on day thirty.</p>
+            <p>As a tech founder and educator, I have seen both sides — what it takes to build products that survive real users, and what it takes to teach people to build them properly.</p>
+            <p>Context Engineering is not a buzzword we teach. It is the reason our students build things that actually work when real people use them.</p>
+            <p>Every course here is designed around one outcome — you leave with a project, a portfolio, and the ability to defend every line of it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       FAQ
+       ============================== -->
+  <section class="faq-section section-pad" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="reveal">Questions People Actually Ask</h2>
+        <p class="reveal reveal-d1">No fluff. Just straight answers.</p>
+      </div>
+      <div class="faq-accordion reveal reveal-d2">
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+            <span>Do I need prior experience to join?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+            <div class="c-accordion-inner">
+              <p>No. Every course starts from the foundations. What you need is consistency and the willingness to struggle through problems — that is the only prerequisite.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+            <span>Is this training online or physical?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+            <div class="c-accordion-inner">
+              <p>Both. Sessions are held either via Google Meet or in person — whichever works best for you. What does not change is the structure: 3 sessions a week, 2 hours each, for the full duration of your course. Consistency is the only thing we require.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+            <span>What if I fall behind or miss a session?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+            <div class="c-accordion-inner">
+              <p>You will receive a session guide and notes for every class. If you miss a session, you pick up from the material. The pace is structured — but the expectation is that you show up.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+            <span>What do I actually walk away with?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+            <div class="c-accordion-inner">
+              <p>A deployed project, a portfolio you can show to anyone, and a certificate of completion from Bilox Tech Solution. Not just knowledge — something real that proves you can build.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+            <span>How much does it cost?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+            <div class="c-accordion-inner">
+              <p>Pricing is handled directly — no figures on the page. Message us on WhatsApp and we will give you everything you need to make a decision. <a href="https://wa.me/2349040054908" style="color: var(--blue); text-decoration: none; font-weight: 600;">Chat with us &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="c-accordion">
+          <button class="c-accordion-toggle" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
+            <span>How many students are in each cohort?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="c-accordion-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+            <div class="c-accordion-inner">
+              <p>We keep cohorts small deliberately. You are not in a classroom of 50 people. The training is personal, the feedback is direct, and the standard is high.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
        7. CTA BANNER
        ============================== -->
   <section class="cta-banner">
@@ -1663,7 +1916,6 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
       <div class="footer-bottom">
