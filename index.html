@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilox Tech Solution — AI-Powered Tech Training | Lagos</title>
+  <meta name="description"
+    content="Stop watching tutorials. Start building with AI. 4 structured courses — Web, Mobile, UX/UI, and Automation — designed to give you real skills and a portfolio. Based in Lagos.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM — DARK IMMERSIVE 3D
+       Bilox Tech Solution
+       ========================================== */
+
+    :root {
+      --bg: #050508;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.07);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-card-hover: rgba(255, 255, 255, 0.18);
+      --blue: #0038FF;
+      --violet: #7B2FFF;
+      --yellow: #F4C430;
+      --white: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --nav-h: 72px;
+      --max-w: 1200px;
+      --glow-blue: 0 0 40px rgba(0, 56, 255, 0.3);
+      --glow-violet: 0 0 40px rgba(123, 47, 255, 0.3);
+      --glow-yellow: 0 0 30px rgba(244, 196, 48, 0.25);
+    }
+
+    /* ==========================================
+       RESET
+       ========================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 24px);
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--white);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ==========================================
+       LAYOUT
+       ========================================== */
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-pad {
+      padding: 100px 0;
+    }
+
+    /* ==========================================
+       BUTTONS
+       ========================================== */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+      border: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: var(--glow-yellow);
+    }
+
+    .btn-yellow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(244, 196, 48, 0.4), 0 8px 30px rgba(244, 196, 48, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================
+       1. NAVBAR
+       ========================================== */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(5, 5, 8, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(5, 5, 8, 0.92);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .navbar-logo img {
+      height: 130px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    @media (max-width: 788px) {
+      .navbar-logo img {
+        height: 110px;
+        margin-left: -13px;
+      }
+    }
+
+    .nav-logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(0, 56, 255, 0.7);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-cta .btn {
+      padding: 10px 22px;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 10;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ==========================================
+       2. HERO
+       ========================================== */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+
+    /* Gradient mesh background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0, 56, 255, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 30%, rgba(123, 47, 255, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 100%, rgba(0, 56, 255, 0.08) 0%, transparent 50%);
+      animation: meshShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshShift {
+      0% {
+        background:
+          radial-gradient(ellipse 80% 60% at 20% 50%, rgba(0, 56, 255, 0.15) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 80% at 80% 30%, rgba(123, 47, 255, 0.12) 0%, transparent 60%),
+          radial-gradient(ellipse 50% 50% at 50% 100%, rgba(0, 56, 255, 0.08) 0%, transparent 50%);
+      }
+
+      100% {
+        background:
+          radial-gradient(ellipse 70% 70% at 30% 60%, rgba(123, 47, 255, 0.18) 0%, transparent 60%),
+          radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0, 56, 255, 0.14) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 40% 90%, rgba(123, 47, 255, 0.06) 0%, transparent 50%);
+      }
+    }
+
+    /* Cursor glow */
+    .hero-cursor-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 56, 255, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+      display: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 0 20px rgba(0, 56, 255, 0.5);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+      box-shadow: 0 0 8px rgba(0, 56, 255, 0.6);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .hero-br {
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    /* 3D visual area */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+
+    #hero-canvas {
+      width: 100%;
+      height: 400px;
+    }
+
+    /* Floating badge */
+    .float-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--white);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .float-badge::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 11px;
+      padding: 1px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .badge-1 {
+      top: 10%;
+      right: 5%;
+      animation: floatBadge 5s ease-in-out infinite;
+      border-color: rgba(0, 56, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0, 56, 255, 0.1);
+    }
+
+    .badge-2 {
+      bottom: 48%;
+      left: 0%;
+      animation: floatBadge 6s ease-in-out infinite 1s;
+      border-color: rgba(123, 47, 255, 0.25);
+      box-shadow: 0 0 20px rgba(123, 47, 255, 0.1);
+    }
+
+    .badge-3 {
+      bottom: 8%;
+      right: 15%;
+      animation: floatBadge 5.5s ease-in-out infinite 0.5s;
+      border-color: rgba(244, 196, 48, 0.25);
+      box-shadow: 0 0 20px rgba(244, 196, 48, 0.1);
+    }
+
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    /* ==========================================
+       3. SOCIAL PROOF MARQUEE
+       ========================================== */
+
+    .marquee-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 20px 0;
+      margin-top: 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marqueeScroll 35s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.35);
+      padding: 0 20px;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+
+    .marquee-dot {
+      color: var(--blue) !important;
+      font-size: 8px !important;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ==========================================
+       4. COURSES
+       ========================================== */
+
+    .courses-section {
+      background: var(--bg);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-card-hover);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), var(--glow-blue);
+    }
+
+    .course-card-body {
+      padding: 32px 28px 20px;
+      flex: 1;
+    }
+
+    .course-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .course-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .pill-duration {
+      background: rgba(0, 56, 255, 0.15);
+      color: #6B9FFF;
+      border: 1px solid rgba(0, 56, 255, 0.25);
+      box-shadow: 0 0 12px rgba(0, 56, 255, 0.08);
+    }
+
+    .pill-schedule {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pill-track {
+      background: rgba(123, 47, 255, 0.12);
+      color: #B794FF;
+      border: 1px solid rgba(123, 47, 255, 0.2);
+    }
+
+    .course-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 4px;
+    }
+
+    /* Course accordion */
+    .c-accordion {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .c-accordion-toggle {
+      width: 100%;
+      background: transparent;
+      padding: 16px 28px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, background 0.2s ease;
+      border: none;
+    }
+
+    .c-accordion-toggle:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .c-accordion-toggle:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+
+    .c-accordion-icon {
+      font-size: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .c-accordion-toggle.active .c-accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .c-accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .c-accordion-inner {
+      padding: 0 28px 24px;
+    }
+
+    .curriculum-list {
+      list-style: none;
+    }
+
+    .curriculum-list li {
+      padding: 10px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .curriculum-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cur-phase {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(0, 56, 255, 0.15);
+      color: #6B9FFF;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .course-card-footer {
+      padding: 0 28px 24px;
+    }
+
+    .course-card-footer .btn {
+      width: 100%;
+      font-size: 13px;
+    }
+
+    /* ==========================================
+       5. CONTEXT ENGINEERING
+       ========================================== */
+
+    .context-section {
+      background: var(--bg);
+    }
+
+    .context-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 56, 255, 0.2);
+      border-radius: 20px;
+      padding: 64px;
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 56, 255, 0.06);
+    }
+
+    .context-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--violet), transparent);
+    }
+
+    .context-card h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .context-card p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    /* ==========================================
+       6. HOW IT WORKS
+       ========================================== */
+
+    .how-section {
+      background: var(--bg);
+    }
+
+    .steps-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      width: calc(33.333% - 19px);
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-card-hover);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .step-num-1 {
+      background: rgba(0, 56, 255, 0.12);
+      color: #6B9FFF;
+      border: 1px solid rgba(0, 56, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0, 56, 255, 0.08);
+    }
+
+    .step-num-2 {
+      background: rgba(123, 47, 255, 0.12);
+      color: #B794FF;
+      border: 1px solid rgba(123, 47, 255, 0.2);
+      box-shadow: 0 0 20px rgba(123, 47, 255, 0.08);
+    }
+
+    .step-num-3 {
+      background: rgba(244, 196, 48, 0.12);
+      color: #F4C430;
+      border: 1px solid rgba(244, 196, 48, 0.2);
+      box-shadow: 0 0 20px rgba(244, 196, 48, 0.06);
+    }
+
+    .step-num-4 {
+      background: rgba(0, 56, 255, 0.12);
+      color: #6B9FFF;
+      border: 1px solid rgba(0, 56, 255, 0.25);
+      box-shadow: 0 0 20px rgba(0, 56, 255, 0.08);
+    }
+
+    .step-num-5 {
+      background: rgba(123, 47, 255, 0.12);
+      color: #B794FF;
+      border: 1px solid rgba(123, 47, 255, 0.2);
+      box-shadow: 0 0 20px rgba(123, 47, 255, 0.08);
+    }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .how-cta {
+      text-align: center;
+    }
+
+    /* ==========================================
+       7. CTA BANNER
+       ========================================== */
+
+    .cta-banner {
+      position: relative;
+      padding: 100px 0;
+      overflow: hidden;
+    }
+
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+      opacity: 0.9;
+    }
+
+    .cta-banner-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(0, 0, 0, 0.2) 0%, transparent 50%);
+    }
+
+    .cta-banner .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-banner .btn-yellow {
+      font-size: 16px;
+      padding: 16px 40px;
+    }
+
+    /* ==========================================
+       8. FOOTER
+       ========================================== */
+
+    .footer {
+      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 48px 0 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      max-width: 340px;
+    }
+
+    .footer-logo {
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo img {
+      height: 80px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       SCROLL REVEAL
+       ========================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-d1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-d2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-d3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-d4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ==========================================
+       RESPONSIVE — TABLET
+       ========================================== */
+
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .hero-eyebrow {
+        justify-content: center;
+      }
+
+      .hero-sub {
+        margin: 0 auto 36px;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-row {
+        flex-direction: column;
+      }
+
+      .step-card {
+        width: 100%;
+      }
+
+      .context-card {
+        padding: 40px 28px;
+      }
+    }
+
+    /* ==========================================
+       RESPONSIVE — MOBILE
+       ========================================== */
+
+    @media (max-width: 768px) {
+
+      /* Navbar mobile */
+      .navbar {
+        width: 100%;
+        padding: 0;
+      }
+
+      .navbar .container {
+        padding: 0 20px;
+        position: relative;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: rgba(5, 5, 8, 0.97);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 20px 24px;
+        gap: 16px;
+        z-index: 99;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      /* Hero mobile */
+      .hero {
+        min-height: auto;
+        padding: 100px 20px 60px;
+        width: 100%;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .hero-copy {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 8vw, 3.5rem);
+      }
+
+      .hero-sub {
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+        max-width: 100%;
+        padding: 0 8px;
+        margin: 0 auto 36px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .hero-ctas .btn {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+      }
+
+      /* 3D visual mobile */
+      .hero-visual {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        min-height: 320px;
+        position: relative;
+        overflow: visible;
+      }
+
+      #hero-canvas {
+        height: 320px;
+      }
+
+      .float-badge {
+        display: block;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+        z-index: 10;
+      }
+
+      .badge-1 {
+        position: absolute;
+        top: 6%;
+        right: 2%;
+        left: auto;
+        padding: 6px 10px;
+        max-width: 140px;
+      }
+
+      .badge-2 {
+        position: absolute;
+        top: 42%;
+        left: 0%;
+        right: auto;
+        width: auto;
+        height: auto;
+        min-height: unset;
+        min-width: unset;
+        padding: 6px 10px;
+        max-width: 140px;
+        font-size: 10px;
+        white-space: nowrap;
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .badge-3 {
+        position: absolute;
+        bottom: 6%;
+        right: 4%;
+        left: auto;
+        padding: 6px 10px;
+        max-width: 120px;
+      }
+
+      /* Sections */
+      .section-pad {
+        padding: 72px 0;
+      }
+
+      .context-card {
+        padding: 32px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .cta-banner .btn-yellow {
+        font-size: 14px;
+        padding: 14px 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+      }
+
+      .hero-sub {
+        font-size: 0.9rem;
+        padding: 0 4px;
+      }
+
+      .course-card-body {
+        padding: 24px 20px 16px;
+      }
+
+      .c-accordion-toggle {
+        padding: 14px 20px;
+      }
+
+      .c-accordion-inner {
+        padding: 0 20px 20px;
+      }
+
+      .course-card-footer {
+        padding: 0 20px 20px;
+      }
+
+      .section-header h2 {
+        font-size: 1.6rem;
+      }
+
+      .steps-row {
+        gap: 16px;
+      }
+
+      .step-card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================
+       1. NAVBAR
+       ============================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="#" class="navbar-logo">
+        <img src="bilox-logo.png" alt="Bilox Tech Solution" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#course-web">Website Dev</a></li>
+        <li><a href="#course-mobile">Mobile Dev</a></li>
+        <li><a href="#course-uiux">UX/UI Design</a></li>
+        <li><a href="#course-auto">AI Automation</a></li>
+        <li class="nav-cta">
+          <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Start
+            Learning</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==============================
+       2. HERO
+       ============================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-cursor-glow" id="cursorGlow"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow reveal">Africa's AI-Powered Tech Academy</p>
+          <h1 class="reveal reveal-d1">Stop Watching.<span class="hero-br">Start Building.</span></h1>
+          <p class="hero-sub reveal reveal-d2">We don't teach you to use AI blindly. We teach you to think with it,
+            build with it, and ship products people actually use fast. 4 courses. Real skills. A portfolio you can stand
+            behind.</p>
+          <div class="hero-ctas reveal reveal-d3">
+            <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Chat
+              With Us on WhatsApp</a>
+            <a href="#courses" class="btn btn-outline">Explore Courses ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <canvas id="hero-canvas"></canvas>
+          <div class="float-badge badge-1">4 AI-Powered Courses</div>
+          <div class="float-badge badge-2">Context Engineering</div>
+          <div class="float-badge badge-3">Real Portfolio</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       3. SOCIAL PROOF MARQUEE
+       ============================== -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Website Development</span><span class="marquee-dot">●</span>
+      <span>Mobile Development</span><span class="marquee-dot">●</span>
+      <span>UX/UI Design</span><span class="marquee-dot">●</span>
+      <span>AI Automation</span><span class="marquee-dot">●</span>
+      <span>Context Engineering</span><span class="marquee-dot">●</span>
+      <span>Build With AI</span><span class="marquee-dot">●</span>
+      <span>Real Portfolio</span><span class="marquee-dot">●</span>
+      <span>Start Today</span><span class="marquee-dot">●</span>
+      <!-- duplicate for seamless loop -->
+      <span>Website Development</span><span class="marquee-dot">●</span>
+      <span>Mobile Development</span><span class="marquee-dot">●</span>
+      <span>UX/UI Design</span><span class="marquee-dot">●</span>
+      <span>AI Automation</span><span class="marquee-dot">●</span>
+      <span>Context Engineering</span><span class="marquee-dot">●</span>
+      <span>Build With AI</span><span class="marquee-dot">●</span>
+      <span>Real Portfolio</span><span class="marquee-dot">●</span>
+      <span>Start Today</span><span class="marquee-dot">●</span>
+    </div>
+  </div>
+
+  <!-- ==============================
+       4. COURSES
+       ============================== -->
+  <section class="courses-section section-pad" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="reveal">Four Courses. One Direction. Forward.</h2>
+        <p class="reveal reveal-d1">Every course is built around one principle — you leave with something real. Not just
+          knowledge. A portfolio.</p>
+      </div>
+
+      <div class="courses-grid">
+
+        <!-- COURSE 1 -->
+        <article class="course-card reveal reveal-d1" id="course-web">
+          <div class="course-card-body">
+            <h3 class="course-name">AI-Powered Website Development</h3>
+            <div class="course-pills">
+              <span class="pill pill-duration">3 Months</span>
+              <span class="pill pill-schedule">3x/Week · 2 Hrs</span>
+            </div>
+            <div class="course-pills">
+              <span class="pill pill-track">Frontend</span>
+              <span class="pill pill-track">Backend</span>
+              <span class="pill pill-track">Full Stack</span>
+            </div>
+            <p class="course-desc">Learn HTML, CSS, JavaScript and Python the right way — then use Claude AI to build
+              products with structure. Three tracks. One goal: a deployed website in your portfolio.</p>
+          </div>
+          <div class="c-accordion">
+            <button class="c-accordion-toggle" aria-expanded="false" aria-controls="cur-1" id="acc-btn-1">
+              <span>View Curriculum +</span>
+              <span class="c-accordion-icon">+</span>
+            </button>
+            <div class="c-accordion-panel" id="cur-1" role="region" aria-labelledby="acc-btn-1">
+              <div class="c-accordion-inner">
+                <ul class="curriculum-list">
+                  <li><span class="cur-phase">Phase 1</span> Foundations — HTML, CSS, responsive layouts, JavaScript
+                    fundamentals</li>
+                  <li><span class="cur-phase">Phase 2</span> Backend — Python basics, REST APIs, database foundations
+                    (Backend/Full Stack)</li>
+                  <li><span class="cur-phase">Phase 3</span> AI Integration — Claude AI prompting, Context Engineering
+                    workflows</li>
+                  <li><span class="cur-phase">Phase 4</span> Portfolio Project — Design, build, and deploy a complete
+                    web application</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <a href="https://wa.me/2349040054908?text=Hi%2C%20I%27m%20interested%20in%20AI-Powered%20Website%20Development"
+              target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Get Details on WhatsApp</a>
+          </div>
+        </article>
+
+        <!-- COURSE 2 -->
+        <article class="course-card reveal reveal-d2" id="course-mobile">
+          <div class="course-card-body">
+            <h3 class="course-name">AI-Powered Mobile Development</h3>
+            <div class="course-pills">
+              <span class="pill pill-duration">3 Months</span>
+              <span class="pill pill-schedule">3x/Week · 2 Hrs</span>
+            </div>
+            <div class="course-pills">
+              <span class="pill pill-track">Android + iOS (Flutter)</span>
+            </div>
+            <p class="course-desc">One codebase. Two platforms. You will learn Flutter from the ground up, then build
+              and ship a real mobile app using AI as your development partner.</p>
+          </div>
+          <div class="c-accordion">
+            <button class="c-accordion-toggle" aria-expanded="false" aria-controls="cur-2" id="acc-btn-2">
+              <span>View Curriculum +</span>
+              <span class="c-accordion-icon">+</span>
+            </button>
+            <div class="c-accordion-panel" id="cur-2" role="region" aria-labelledby="acc-btn-2">
+              <div class="c-accordion-inner">
+                <ul class="curriculum-list">
+                  <li><span class="cur-phase">Phase 1</span> Flutter Basics — Dart language, widgets, layouts, state
+                    management</li>
+                  <li><span class="cur-phase">Phase 2</span> App Architecture — Navigation, data persistence, API
+                    integration</li>
+                  <li><span class="cur-phase">Phase 3</span> AI Integration — Claude AI for code generation, Context
+                    Engineering</li>
+                  <li><span class="cur-phase">Phase 4</span> Deployable App — Build, test, and publish on Play Store /
+                    App Store</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <a href="https://wa.me/2349040054908?text=Hi%2C%20I%27m%20interested%20in%20AI-Powered%20Mobile%20Development"
+              target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Get Details on WhatsApp</a>
+          </div>
+        </article>
+
+        <!-- COURSE 3 -->
+        <article class="course-card reveal reveal-d3" id="course-uiux">
+          <div class="course-card-body">
+            <h3 class="course-name">AI-Powered UX/UI Design</h3>
+            <div class="course-pills">
+              <span class="pill pill-duration">1 Month</span>
+              <span class="pill pill-schedule">3x/Week · 2 Hrs</span>
+            </div>
+            <div class="course-pills">
+              <span class="pill pill-track">Google Stitch</span>
+            </div>
+            <p class="course-desc">Design is not about tools — it is about thinking. Learn design principles, then use
+              Google Stitch and Context Engineering to produce UI that looks and works like a professional built it.</p>
+          </div>
+          <div class="c-accordion">
+            <button class="c-accordion-toggle" aria-expanded="false" aria-controls="cur-3" id="acc-btn-3">
+              <span>View Curriculum +</span>
+              <span class="c-accordion-icon">+</span>
+            </button>
+            <div class="c-accordion-panel" id="cur-3" role="region" aria-labelledby="acc-btn-3">
+              <div class="c-accordion-inner">
+                <ul class="curriculum-list">
+                  <li><span class="cur-phase">Phase 1</span> Design Principles — Layout, typography, colour theory,
+                    visual hierarchy</li>
+                  <li><span class="cur-phase">Phase 2</span> Google Stitch — AI-powered design tool mastery,
+                    prompt-to-design workflows</li>
+                  <li><span class="cur-phase">Phase 3</span> Context Engineering — Structuring design prompts for
+                    consistent output</li>
+                  <li><span class="cur-phase">Phase 4</span> Portfolio Designs — Complete landing pages, app screens,
+                    and design portfolio</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <a href="https://wa.me/2349040054908?text=Hi%2C%20I%27m%20interested%20in%20AI-Powered%20UX%2FUI%20Design"
+              target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Get Details on WhatsApp</a>
+          </div>
+        </article>
+
+        <!-- COURSE 4 -->
+        <article class="course-card reveal reveal-d4" id="course-auto">
+          <div class="course-card-body">
+            <h3 class="course-name">AI Automation</h3>
+            <div class="course-pills">
+              <span class="pill pill-duration">3 Months</span>
+              <span class="pill pill-schedule">3x/Week · 2 Hrs</span>
+            </div>
+            <div class="course-pills">
+              <span class="pill pill-track">Standard (n8n)</span>
+              <span class="pill pill-track">Advanced (OpenClaw)</span>
+            </div>
+            <p class="course-desc">Business runs on systems. Learn to build intelligent automation workflows using n8n
+              and AI models. Advanced students go deeper with OpenClaw for custom AI pipelines.</p>
+          </div>
+          <div class="c-accordion">
+            <button class="c-accordion-toggle" aria-expanded="false" aria-controls="cur-4" id="acc-btn-4">
+              <span>View Curriculum +</span>
+              <span class="c-accordion-icon">+</span>
+            </button>
+            <div class="c-accordion-panel" id="cur-4" role="region" aria-labelledby="acc-btn-4">
+              <div class="c-accordion-inner">
+                <ul class="curriculum-list">
+                  <li><span class="cur-phase">Phase 1</span> n8n Basics — Nodes, triggers, webhooks, basic workflow
+                    automation</li>
+                  <li><span class="cur-phase">Phase 2</span> AI Workflow Integration — Connecting AI models, prompt
+                    chains, data transformation</li>
+                  <li><span class="cur-phase">Phase 3</span> Business Automation — End-to-end solutions for real
+                    business processes</li>
+                  <li><span class="cur-phase">Phase 4</span> Advanced OpenClaw — Custom AI pipelines, multi-agent
+                    orchestration, deployment</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <a href="https://wa.me/2349040054908?text=Hi%2C%20I%27m%20interested%20in%20AI%20Automation" target="_blank"
+              rel="noopener noreferrer" class="btn btn-yellow">Get Details on WhatsApp</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       5. CONTEXT ENGINEERING
+       ============================== -->
+  <section class="context-section section-pad" id="context">
+    <div class="container">
+      <div class="context-card reveal">
+        <h2>We Don't Teach Vibe-Coding.</h2>
+        <p>Any beginner can build something with AI on day one. But when real users hit your product and things break —
+          you need to understand what you built. Context Engineering is the discipline we teach across every course. It
+          is how you give AI the right instructions, structure, and constraints to produce work that actually holds up.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       6. HOW IT WORKS
+       ============================== -->
+  <section class="how-section section-pad" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="reveal">How It Works</h2>
+        <p class="reveal reveal-d1">Three steps. Zero gatekeeping. You come ready, we do the rest.</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card reveal reveal-d1">
+          <div class="step-num step-num-1">1</div>
+          <h3>Message Us on WhatsApp</h3>
+          <p>Tell us your goals. We find the right course for you — no pressure, no sales pitch.</p>
+        </div>
+        <div class="step-card reveal reveal-d2">
+          <div class="step-num step-num-2">2</div>
+          <h3>Pick Your Track</h3>
+          <p>Frontend, Backend, Mobile, Design, or Automation — choose the path that matches your ambition.</p>
+        </div>
+        <div class="step-card reveal reveal-d3">
+          <div class="step-num step-num-3">3</div>
+          <h3>Show Up and Build</h3>
+          <p>3 sessions a week, 2 hours each, real projects every time. You start building from day one.</p>
+        </div>
+        <div class="step-card reveal reveal-d4">
+          <div class="step-num step-num-4">4</div>
+          <h3>Build Something Real</h3>
+          <p>Before you finish, you build a real-world project that solves an actual problem. Not a tutorial clone.
+            Something you can show — a product that demonstrates what you know and lives in your portfolio permanently.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-d4">
+          <div class="step-num step-num-5">5</div>
+          <h3>Graduate With Certification</h3>
+          <p>Complete your training, present your project, and receive your Bilox Tech Solution certificate of
+            completion. Proof you did the work. Proof you can build.</p>
+        </div>
+      </div>
+
+      <div class="how-cta">
+        <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer"
+          class="btn btn-yellow reveal">I'm Ready — Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       7. CTA BANNER
+       ============================== -->
+  <section class="cta-banner">
+    <div class="cta-banner-bg"></div>
+    <div class="container">
+      <h2 class="reveal">Your Portfolio Does Not Build Itself.</h2>
+      <p class="reveal reveal-d1">The next cohort is filling up. One WhatsApp message is all it takes to get started.
+      </p>
+      <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer"
+        class="btn btn-yellow reveal reveal-d2">Message Bilox on WhatsApp Now</a>
+    </div>
+  </section>
+
+  <!-- ==============================
+       8. FOOTER
+       ============================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <img src="bilox-logo.png" alt="Bilox Tech Solution" />
+          </a>
+          <p class="footer-tagline">Building Africa's next generation of AI-powered tech talent.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <a href="#course-web">Website Development</a>
+          <a href="#course-mobile">Mobile Development</a>
+          <a href="#course-uiux">UX/UI Design</a>
+          <a href="#course-auto">AI Automation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://wa.me/2349040054908" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Bilox Tech Solution. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    // ==============================
+    // NAVBAR — Scroll & Mobile Toggle
+    // ==============================
+
+    const navbar = document.getElementById('navbar');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ==============================
+    // HERO — Cursor Glow
+    // ==============================
+
+    const hero = document.getElementById('hero');
+    const cursorGlow = document.getElementById('cursorGlow');
+
+    hero.addEventListener('mouseenter', () => { cursorGlow.style.display = 'block'; });
+    hero.addEventListener('mouseleave', () => { cursorGlow.style.display = 'none'; });
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      cursorGlow.style.left = (e.clientX - rect.left) + 'px';
+      cursorGlow.style.top = (e.clientY - rect.top) + 'px';
+    });
+
+    // ==============================
+    // HERO — Three.js 3D Orb
+    // ==============================
+
+    (function initOrb() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = 4;
+
+      // Glowing orb
+      const geo = new THREE.IcosahedronGeometry(1.2, 4);
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x0038FF,
+        emissive: 0x0038FF,
+        emissiveIntensity: 0.4,
+        roughness: 0.3,
+        metalness: 0.8,
+        wireframe: true,
+      });
+      const orb = new THREE.Mesh(geo, mat);
+      scene.add(orb);
+
+      // Inner solid orb
+      const innerGeo = new THREE.IcosahedronGeometry(0.8, 3);
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: 0x7B2FFF,
+        emissive: 0x7B2FFF,
+        emissiveIntensity: 0.3,
+        roughness: 0.5,
+        metalness: 0.6,
+        transparent: true,
+        opacity: 0.5,
+      });
+      const innerOrb = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(innerOrb);
+
+      // Lights
+      const pointLight = new THREE.PointLight(0x0038FF, 2, 10);
+      pointLight.position.set(2, 2, 3);
+      scene.add(pointLight);
+
+      const pointLight2 = new THREE.PointLight(0x7B2FFF, 1.5, 10);
+      pointLight2.position.set(-2, -1, 2);
+      scene.add(pointLight2);
+
+      const ambientLight = new THREE.AmbientLight(0x111111, 1);
+      scene.add(ambientLight);
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height || 400;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        orb.rotation.y += 0.003;
+        orb.rotation.x += 0.001;
+        innerOrb.rotation.y -= 0.004;
+        innerOrb.rotation.z += 0.002;
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+
+    // ==============================
+    // COURSE ACCORDIONS
+    // ==============================
+
+    document.querySelectorAll('.c-accordion-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+        // Close all others
+        document.querySelectorAll('.c-accordion-toggle').forEach(other => {
+          if (other !== btn) {
+            other.setAttribute('aria-expanded', 'false');
+            other.classList.remove('active');
+            document.getElementById(other.getAttribute('aria-controls')).style.maxHeight = null;
+          }
+        });
+
+        if (isOpen) {
+          btn.setAttribute('aria-expanded', 'false');
+          btn.classList.remove('active');
+          panel.style.maxHeight = null;
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          btn.classList.add('active');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // ==============================
+    // SCROLL REVEAL — Intersection Observer
+    // ==============================
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach(el => revealObs.observe(el));
+  </script>
+
+</body>
+
+</html>
